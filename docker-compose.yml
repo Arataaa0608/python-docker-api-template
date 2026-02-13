@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  python-app:
+    build:
+      context: ./docker/python
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src:/app
+    environment:
+      - OPENAI_API_KEY=XXX
+    command: >
+      uvicorn main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
